@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | D&D Building</title>
+
+  <style>
+    /* ===== BASE ===== */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      line-height: 1.6;
+      color: #1a1a1a;
+    }
+
+    /* ===== CONTAINER ===== */
+    .container {
+      width: 92%;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: white;
+      border-bottom: 2px solid #eee;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding: 12px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* ===== LOGO ===== */
+    .logo img {
+      height: 120px;
+      width: auto;
+      display: block;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      display: flex;
+      gap: 32px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-size: 18px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    nav a:hover {
+      background-color: #f0f0f0;
+      color: #956144;
+      transform: translateY(-2px);
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 16px;
+      right: 16px;
+      height: 3px;
+      background-color: #956144;
+      border-radius: 2px;
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    /* ===== MENU BUTTON ===== */
+    .menu-toggle {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: #333;
+    }
+
+    /* ===== SECTION ===== */
+    .section {
+      padding: 80px 0;
+    }
+
+    h2 {
+      font-size: 34px;
+      margin-bottom: 20px;
+    }
+
+    p {
+      max-width: 600px;
+      color: #555;
+      font-size: 18px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      background: #111;
+      color: white;
+    }
+
+    /* ===== MOBILE ===== */
+    @media (max-width: 700px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        position: absolute;
+        top: 110px;
+        left: 0;
+        right: 0;
+        background: white;
+        flex-direction: column;
+        max-height: 0;
+        overflow: hidden;
+        transition: 0.3s;
+        border-bottom: 2px solid #eee;
+        gap: 0;
+      }
+
+      nav.show {
+        max-height: 400px;
+      }
+
+      nav a {
+        padding: 18px 20px;
+        font-size: 17px;
+        border-radius: 0;
+        border-bottom: 1px solid #eee;
+      }
+
+      nav a::after {
+        display: none;
+      }
+
+      nav a:hover {
+        background-color: #f5f5f5;
+        transform: none;
+      }
+
+      .section {
+        padding: 50px 0;
+      }
+
+      h2 {
+        font-size: 26px;
+      }
+
+      p {
+        font-size: 16px;
+      }
+
+      .logo img {
+        height: 80px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="logo.png" alt="D&D Building Logo">
+      </a>
+
+      <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+      <nav id="nav">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="about.html">About</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <section class="section">
+    <div class="container">
+      <h2>About Us</h2>
+      <p>
+        Family-owned contractor serving Jefferson City and surrounding areas.
+        We focus on quality craftsmanship, honest communication, and reliable timelines.
+        Every project is built with care, pride, and attention to detail so it lasts.
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    D&D Building LLC
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    function toggleMenu() {
+      document.getElementById("nav").classList.toggle("show");
+    }
+  </script>
+</body>
+
+</html>
